@@ -18,7 +18,7 @@ That command reads `data/client-inbox.json` and writes:
 ## Test
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest
 ```
 
 The tests cover exact ticket matching, Aadhaar and phone redaction, and the messages that must not receive a drafted reply.
