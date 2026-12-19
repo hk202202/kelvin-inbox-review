@@ -1,0 +1,743 @@
+{
+  "sent": false,
+  "message_count": 24,
+  "export_at": "2026-12-11T07:00:00+05:30",
+  "export_note": "Export of service tickets from the field-service system.",
+  "counts": {
+    "draft_for_review": 10,
+    "hold_for_human": 12,
+    "route_elsewhere": 2
+  },
+  "messages": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject_redacted": "Where is my technician?",
+      "body_redacted": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40112"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40112",
+        "product Split AC",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-11",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40112 for your Split AC is scheduled for today (11 December 2026), 10:00-13:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send",
+        "customer_reports_no_call"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject_redacted": "Refund",
+      "body_redacted": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "intent": "refund",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "hold_for_human",
+      "reason": "This is a refund question, and the ticket export has no order or payment data. Do not invent a refund date or amount.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject_redacted": "washing machine leaking AGAIN",
+      "body_redacted": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [redacted phone].",
+      "intent": "complaint",
+      "ticket_ids": [
+        "SR-39877"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "hold_for_human",
+      "reason": "The email is a complaint, a repeat failure, or a conduct issue. Do not send a status template or close the conversation automatically.",
+      "facts_used": [
+        "ticket SR-39877",
+        "product Front-load washer",
+        "status closed",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-04",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [
+        "phone"
+      ],
+      "sent": false
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject_redacted": "technician kab aayega",
+      "body_redacted": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40130"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40130",
+        "product Refrigerator",
+        "status unassigned",
+        "export taken at 2026-12-11T07:00:00+05:30"
+      ],
+      "draft_reply": "Namaste, aapka ticket SR-40130 (Refrigerator) abhi unassigned hai. Is export mein koi visit date nahi hai. Yeh status 11 December 2026, 07:00 ke ticket export se hai.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send",
+        "reply_in_customer_language"
+      ],
+      "language": "hinglish",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject_redacted": "Status of my service request",
+      "body_redacted": "Hi, could you share the status of SR-40087? Thanks.",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40087"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40087",
+        "product Split AC",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-12",
+        "slot 14:00-17:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40087 for your Split AC is scheduled for tomorrow (12 December 2026), 14:00-17:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject_redacted": "Invoice 2291 – payment reminder",
+      "body_redacted": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "intent": "vendor_invoice",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "route_elsewhere",
+      "reason": "This is a supplier invoice reminder, not a customer support request. Route it to accounts.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject_redacted": "Re: Where is my technician?",
+      "body_redacted": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "intent": "repeat_escalation",
+      "ticket_ids": [
+        "SR-40112"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "hold_for_human",
+      "reason": "This is a follow-up on SR-40112, and the customer says the earlier reply or visit did not happen. Do not send the same schedule line again.",
+      "facts_used": [
+        "ticket SR-40112",
+        "product Split AC",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-11",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject_redacted": "Warranty claim documents",
+      "body_redacted": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [redacted Aadhaar]. Ticket SR-40141. Invoice also attached.",
+      "intent": "documents_or_pii",
+      "ticket_ids": [
+        "SR-40141"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "disposition": "hold_for_human",
+      "reason": "The email includes an identity document or asks us to handle one. Do not copy the number into a reply, and do not send this text to a model.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [
+        "aadhaar"
+      ],
+      "sent": false
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject_redacted": "When will my service happen",
+      "body_redacted": "Ticket SR-40155. Please confirm the date.",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40155"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40155",
+        "product Dishwasher",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-15",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40155 for your Dishwasher is scheduled for 15 December 2026, 10:00-13:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject_redacted": "Status",
+      "body_redacted": "SR-40102 status please",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40102"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40102",
+        "product Chimney",
+        "status awaiting_part",
+        "export taken at 2026-12-11T07:00:00+05:30"
+      ],
+      "draft_reply": "Hello, ticket SR-40102 for your Chimney is awaiting a part. No visit date is scheduled in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject_redacted": "Burning smell from the microwave",
+      "body_redacted": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "intent": "safety",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "hold_for_human",
+      "reason": "The customer reports a possible safety problem. A person must reply. Do not give product-safety advice from this sample.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject_redacted": "Service request status",
+      "body_redacted": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40099"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40099",
+        "product Refrigerator",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-12",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40099 for your Refrigerator is scheduled for tomorrow (12 December 2026), 10:00-13:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject_redacted": "Cancel my service request",
+      "body_redacted": "Please cancel SR-40126, I got it fixed locally.",
+      "intent": "cancel",
+      "ticket_ids": [
+        "SR-40126"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "disposition": "hold_for_human",
+      "reason": "The customer asked to cancel a service request. This desk cannot change the field-service system, so it must not say the visit is cancelled.",
+      "facts_used": [
+        "ticket SR-40126",
+        "product Top-load washer",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-12",
+        "slot 14:00-17:00"
+      ],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject_redacted": "Status update needed",
+      "body_redacted": "SR-4011 status please, booked on Monday.",
+      "intent": "incomplete_ticket",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [
+        "SR-4011"
+      ],
+      "matched_ticket": null,
+      "disposition": "hold_for_human",
+      "reason": "The ticket number is incomplete (SR-4011). It was not matched to a longer ticket id.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject_redacted": "Re: Re: Where is my technician?",
+      "body_redacted": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "intent": "repeat_escalation",
+      "ticket_ids": [
+        "SR-40112"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "hold_for_human",
+      "reason": "This is a follow-up on SR-40112, and the customer says the earlier reply or visit did not happen. Do not send the same schedule line again.",
+      "facts_used": [
+        "ticket SR-40112",
+        "product Split AC",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-11",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject_redacted": "Partnership",
+      "body_redacted": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "intent": "sales",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "route_elsewhere",
+      "reason": "This is a sales pitch, not a customer support request. No customer reply.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject_redacted": "Technician visit",
+      "body_redacted": "My service SR-40144 - is it confirmed for tomorrow?",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40144"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40144",
+        "product Split AC",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-12",
+        "slot 14:00-17:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40144 for your Split AC is scheduled for tomorrow (12 December 2026), 14:00-17:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject_redacted": "Refund status KH-77960",
+      "body_redacted": "Returned the air fryer last week. When will I get my money back?",
+      "intent": "refund",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "hold_for_human",
+      "reason": "This is a refund question, and the ticket export has no order or payment data. Do not invent a refund date or amount.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject_redacted": "Status",
+      "body_redacted": "Hi, SR-40118, any update?",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40118"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40118",
+        "product Water purifier",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-13",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40118 for your Water purifier is scheduled for 13 December 2026, 10:00-13:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject_redacted": "Wrong technician behaviour",
+      "body_redacted": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "intent": "complaint",
+      "ticket_ids": [
+        "SR-40093"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "hold_for_human",
+      "reason": "The email is a complaint, a repeat failure, or a conduct issue. Do not send a status template or close the conversation automatically.",
+      "facts_used": [
+        "ticket SR-40093",
+        "product Front-load washer",
+        "status closed",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-10",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject_redacted": "Service date?",
+      "body_redacted": "Ticket SR-40160, when is the visit?",
+      "intent": "unknown_ticket",
+      "ticket_ids": [
+        "SR-40160"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "hold_for_human",
+      "reason": "Ticket SR-40160 is not in this morning's export. The visit date is unknown, and a later booking may exist.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject_redacted": "Status please",
+      "body_redacted": "SR-40099 again. Is it tomorrow or not?",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40099"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40099",
+        "product Refrigerator",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-12",
+        "slot 10:00-13:00"
+      ],
+      "draft_reply": "Hello, ticket SR-40099 for your Refrigerator is scheduled for tomorrow (12 December 2026), 10:00-13:00. This is the status in the ticket export taken at 11 December 2026, 07:00.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject_redacted": "Geyser installation",
+      "body_redacted": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "intent": "new_booking",
+      "ticket_ids": [],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": null,
+      "disposition": "hold_for_human",
+      "reason": "The customer wants to book a new installation. The sample has no booking steps, coverage rules, or Amazon-purchase process.",
+      "facts_used": [],
+      "draft_reply": null,
+      "review_flags": [
+        "export_snapshot"
+      ],
+      "language": "english",
+      "redactions": [],
+      "sent": false
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject_redacted": "service request",
+      "body_redacted": "sr 40133 kab hoga please batao",
+      "intent": "status",
+      "ticket_ids": [
+        "SR-40133"
+      ],
+      "unresolved_ticket_refs": [],
+      "matched_ticket": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "disposition": "draft_for_review",
+      "reason": "The ticket is in the export, and the reply only restates the recorded status. A person should still check it before anything is sent.",
+      "facts_used": [
+        "ticket SR-40133",
+        "product Microwave",
+        "status scheduled",
+        "export taken at 2026-12-11T07:00:00+05:30",
+        "visit date 2026-12-14",
+        "slot 14:00-17:00"
+      ],
+      "draft_reply": "Namaste, aapka ticket SR-40133 (Microwave) 14 December 2026 ko 14:00-17:00 par scheduled hai. Yeh status 11 December 2026, 07:00 ke ticket export se hai.",
+      "review_flags": [
+        "export_snapshot",
+        "human_review_before_send",
+        "reply_in_customer_language"
+      ],
+      "language": "hinglish",
+      "redactions": [],
+      "sent": false
+    }
+  ]
+}
