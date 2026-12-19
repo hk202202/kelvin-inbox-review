@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kelvin inbox review</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Kelvin Home Appliances</p>
+        <h1>Thursday inbox review</h1>
+        <p class="lede">
+          Drafts only where the 07:00 ticket export supports them. A person still
+          reviews every decision. Nothing on this page is sent.
+        </p>
+      </div>
+      <p class="stamp" id="stamp">Loading the review pack…</p>
+    </header>
+
+    <section class="counts" id="counts" aria-live="polite"></section>
+
+    <div class="toolbar" role="toolbar" aria-label="Filter messages">
+      <button type="button" data-filter="all" class="active">All</button>
+      <button type="button" data-filter="draft_for_review">Drafts</button>
+      <button type="button" data-filter="hold_for_human">Holds</button>
+      <button type="button" data-filter="route_elsewhere">Routed</button>
+    </div>
+
+    <main class="desk">
+      <ol class="list" id="list"></ol>
+      <article class="detail" id="detail">
+        <p class="empty">Select a message to see the redacted email and the decision.</p>
+      </article>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

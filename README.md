@@ -2,6 +2,16 @@
 
 This reviews one day of Kelvin Home Appliances support email against the morning ticket export. It writes a review pack. It does not send mail, and it does not call a model.
 
+## Live desk
+
+The same review pack can be opened in a browser. The page runs the review rules and shows each message. It does not send mail.
+
+```bash
+python3 -c "from wsgiref.simple_server import make_server; from app import app; make_server('127.0.0.1', 8765, app).serve_forever()"
+```
+
+Then open `http://127.0.0.1:8765`.
+
 ## Run
 
 Python 3.9 or later. No packages to install.

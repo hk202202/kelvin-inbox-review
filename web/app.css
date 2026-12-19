@@ -1,0 +1,199 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5e584e;
+  --line: #ddd4c6;
+  --paper: #f6f1e8;
+  --card: #fffdf8;
+  --draft: #1f6b45;
+  --hold: #8a4b12;
+  --route: #3d4f73;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.45 "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.top,
+.counts,
+.toolbar,
+.desk {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 0 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 650;
+}
+
+.lede,
+.stamp,
+.empty,
+.meta,
+.reason {
+  color: var(--muted);
+}
+
+.lede {
+  max-width: 42rem;
+}
+
+.stamp {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.count {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+
+.count strong {
+  display: block;
+  font-size: 28px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolbar button,
+.list button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toolbar button {
+  padding: 8px 12px;
+}
+
+.toolbar button.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 16px;
+  padding-bottom: 40px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.list button {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+}
+
+.list button.selected {
+  border-color: var(--ink);
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tag.draft_for_review {
+  color: var(--draft);
+}
+
+.tag.hold_for_human {
+  color: var(--hold);
+}
+
+.tag.route_elsewhere {
+  color: var(--route);
+}
+
+.detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px;
+  min-height: 420px;
+}
+
+.detail h2 {
+  margin-bottom: 8px;
+}
+
+.block {
+  margin-top: 18px;
+}
+
+.block h3 {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font: inherit;
+}
+
+@media (max-width: 800px) {
+  .top,
+  .desk,
+  .counts {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .stamp {
+    white-space: normal;
+  }
+}
