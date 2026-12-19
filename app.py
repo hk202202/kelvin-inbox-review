@@ -53,8 +53,8 @@ def app(environ: dict, start_response: StartResponse) -> Iterable[bytes]:
         return _file(start_response, WEB / "app.css", "text/css; charset=utf-8")
     if path == "/app.js":
         return _file(start_response, WEB / "app.js", "text/javascript; charset=utf-8")
-    if path == "/favicon.ico":
-        return _response(start_response, "204 No Content", b"", "image/x-icon")
+    if path in {"/favicon.ico", "/favicon.svg"}:
+        return _file(start_response, WEB / "favicon.svg", "image/svg+xml")
     if path == "/api/review":
         result = review_inbox(load_sample(DEFAULT_INPUT))
         body = json.dumps(result, ensure_ascii=False).encode("utf-8")

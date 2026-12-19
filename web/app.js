@@ -4,6 +4,13 @@ const LABELS = {
   route_elsewhere: "Route elsewhere",
 };
 
+const COUNT_CLASS = {
+  Messages: "messages",
+  Drafts: "drafts",
+  Holds: "holds",
+  Routed: "routed",
+};
+
 const state = {
   pack: null,
   filter: "all",
@@ -32,7 +39,7 @@ function renderCounts() {
   ]
     .map(
       ([label, value]) =>
-        `<div class="count"><span>${label}</span><strong>${value}</strong></div>`
+        `<div class="count ${COUNT_CLASS[label]}"><span>${label}</span><strong>${value}</strong></div>`
     )
     .join("");
   $("stamp").textContent = `Export ${state.pack.export_at}. Sent: no.`;
@@ -44,12 +51,12 @@ function renderList() {
     .map((item) => {
       const selected = item.id === state.selectedId ? "selected" : "";
       return `<li>
-        <button type="button" class="${selected}" data-id="${item.id}">
+        <button type="button" class="${selected} ${item.disposition}" data-id="${item.id}">
           <div class="row-top">
-            <strong>${item.id}</strong>
+            <strong>${escapeHtml(item.id)}</strong>
             <span class="tag ${item.disposition}">${LABELS[item.disposition]}</span>
           </div>
-          <div>${item.subject_redacted}</div>
+          <div class="subject">${escapeHtml(item.subject_redacted)}</div>
         </button>
       </li>`;
     })
@@ -68,11 +75,12 @@ function renderDetail() {
   const draft = item.draft_reply
     ? item.draft_reply
     : "No draft. A person needs to handle this.";
+  const draftClass = item.draft_reply ? "draft" : "hold";
 
   $("detail").innerHTML = `
     <p class="tag ${item.disposition}">${LABELS[item.disposition]}</p>
-    <h2>${item.id} · ${item.subject_redacted}</h2>
-    <p class="meta">${item.received} · ticket ${ticket} · ${item.intent}</p>
+    <h2>${escapeHtml(item.id)} · ${escapeHtml(item.subject_redacted)}</h2>
+    <p class="meta">${escapeHtml(item.received)} · ticket ${escapeHtml(ticket)} · ${escapeHtml(item.intent)}</p>
     <div class="block">
       <h3>Redacted email</h3>
       <pre>${escapeHtml(item.body_redacted)}</pre>
@@ -83,9 +91,15 @@ function renderDetail() {
     </div>
     <div class="block">
       <h3>Facts used</h3>
-      <p>${item.facts_used.length ? escapeHtml(item.facts_used.join("; ")) : "none"}</p>
+      ${
+        item.facts_used.length
+          ? `<ul class="facts">${item.facts_used
+              .map((fact) => `<li>${escapeHtml(fact)}</li>`)
+              .join("")}</ul>`
+          : "<p>none</p>"
+      }
     </div>
-    <div class="block">
+    <div class="block ${draftClass}">
       <h3>Draft for review</h3>
       <pre>${escapeHtml(draft)}</pre>
     </div>

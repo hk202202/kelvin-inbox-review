@@ -4,19 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kelvin inbox review</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/app.css" />
   </head>
   <body>
     <header class="top">
-      <div>
-        <p class="eyebrow">Kelvin Home Appliances</p>
-        <h1>Thursday inbox review</h1>
-        <p class="lede">
-          Drafts only where the 07:00 ticket export supports them. A person still
-          reviews every decision. Nothing on this page is sent.
-        </p>
+      <div class="brand">
+        <img class="mark" src="/favicon.svg" width="52" height="52" alt="" />
+        <div>
+          <p class="eyebrow">Kelvin Home Appliances</p>
+          <h1>Thursday inbox review</h1>
+          <p class="lede">
+            Drafts only where the 07:00 ticket export supports them. A person still
+            reviews every decision. Nothing on this page is sent.
+          </p>
+        </div>
       </div>
-      <p class="stamp" id="stamp">Loading the review pack…</p>
+      <div class="stamp-card">
+        <p class="stamp-label">Morning export</p>
+        <p class="stamp" id="stamp">Loading the review pack…</p>
+        <p class="sent-pill">Nothing sent</p>
+      </div>
     </header>
 
     <section class="counts" id="counts" aria-live="polite"></section>
