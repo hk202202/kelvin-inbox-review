@@ -126,11 +126,64 @@ h1 {
 }
 
 .count {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 14px 16px;
   box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+}
+
+.count:hover {
+  transform: translateY(-2px);
+  border-color: #b7aa96;
+  background: #fff;
+  box-shadow: 0 14px 28px rgba(28, 36, 32, 0.1);
+}
+
+.count:active {
+  transform: translateY(0);
+}
+
+.count.active {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px rgba(27, 36, 32, 0.12);
+}
+
+.count.drafts:hover,
+.count.drafts.active {
+  border-color: var(--draft);
+}
+
+.count.holds:hover,
+.count.holds.active {
+  border-color: var(--hold);
+}
+
+.count.routed:hover,
+.count.routed.active {
+  border-color: var(--route);
+}
+
+.count.drafts.active {
+  background: var(--draft-soft);
+}
+
+.count.holds.active {
+  background: var(--hold-soft);
+}
+
+.count.routed.active {
+  background: var(--route-soft);
+}
+
+.count.messages.active {
+  background: #f7f3ec;
 }
 
 .count span {
@@ -170,14 +223,22 @@ h1 {
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
+  font: inherit;
 }
 
 .toolbar button {
   padding: 8px 14px;
   border-radius: 999px;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.toolbar button.active {
+.toolbar button:hover {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.toolbar button.active,
+.toolbar button.active:hover {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -207,6 +268,25 @@ h1 {
   padding: 12px 14px;
   border-radius: 14px;
   border-left-width: 4px;
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.list button:hover {
+  transform: translateY(-1px);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.list button.draft_for_review:hover {
+  border-color: var(--draft);
+}
+
+.list button.hold_for_human:hover {
+  border-color: var(--hold);
+}
+
+.list button.route_elsewhere:hover {
+  border-color: var(--route);
 }
 
 .list button.draft_for_review {
@@ -221,13 +301,33 @@ h1 {
   border-left-color: var(--route);
 }
 
-.list button.selected {
-  border-color: var(--ink);
-  box-shadow: var(--shadow);
+.list button.selected,
+.list button.selected:hover {
+  transform: none;
+  box-shadow: 0 0 0 2px rgba(27, 36, 32, 0.08);
+}
+
+.list button.selected.draft_for_review,
+.list button.selected.draft_for_review:hover {
+  background: var(--draft-soft);
+  border-color: var(--draft);
+}
+
+.list button.selected.hold_for_human,
+.list button.selected.hold_for_human:hover {
+  background: var(--hold-soft);
+  border-color: var(--hold);
+}
+
+.list button.selected.route_elsewhere,
+.list button.selected.route_elsewhere:hover {
+  background: var(--route-soft);
+  border-color: var(--route);
 }
 
 .list button:focus-visible,
-.toolbar button:focus-visible {
+.toolbar button:focus-visible,
+.count:focus-visible {
   outline: 2px solid var(--draft);
   outline-offset: 2px;
 }
@@ -235,12 +335,20 @@ h1 {
 .row-top {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.row-top strong {
+  font-size: 14px;
+  letter-spacing: 0.02em;
 }
 
 .subject {
   color: var(--ink);
+  font-weight: 550;
+  line-height: 1.35;
 }
 
 .tag {

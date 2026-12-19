@@ -11,6 +11,13 @@ const COUNT_CLASS = {
   Routed: "routed",
 };
 
+const COUNT_FILTER = {
+  messages: "all",
+  drafts: "draft_for_review",
+  holds: "hold_for_human",
+  routed: "route_elsewhere",
+};
+
 const state = {
   pack: null,
   filter: "all",
@@ -37,10 +44,14 @@ function renderCounts() {
     ["Holds", counts.hold_for_human || 0],
     ["Routed", counts.route_elsewhere || 0],
   ]
-    .map(
-      ([label, value]) =>
-        `<div class="count ${COUNT_CLASS[label]}"><span>${label}</span><strong>${value}</strong></div>`
-    )
+    .map(([label, value]) => {
+      const tone = COUNT_CLASS[label];
+      const filter = COUNT_FILTER[tone];
+      const active = state.filter === filter ? "active" : "";
+      return `<button type="button" class="count ${tone} ${active}" data-filter="${filter}" aria-pressed="${state.filter === filter}">
+        <span>${label}</span><strong>${value}</strong>
+      </button>`;
+    })
     .join("");
   $("stamp").textContent = `Export ${state.pack.export_at}. Sent: no.`;
 }
@@ -113,6 +124,18 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;");
 }
 
+function setFilter(filter) {
+  state.filter = filter;
+  document.querySelectorAll(".toolbar button").forEach((item) => {
+    item.classList.toggle("active", item.dataset.filter === filter);
+  });
+  const visible = visibleMessages();
+  if (!visible.some((item) => item.id === state.selectedId)) {
+    state.selectedId = visible[0] ? visible[0].id : null;
+  }
+  render();
+}
+
 function render() {
   renderCounts();
   renderList();
@@ -135,15 +158,15 @@ document.querySelector(".toolbar").addEventListener("click", (event) => {
   if (!button) {
     return;
   }
-  state.filter = button.dataset.filter;
-  document.querySelectorAll(".toolbar button").forEach((item) => {
-    item.classList.toggle("active", item === button);
-  });
-  const visible = visibleMessages();
-  if (!visible.some((item) => item.id === state.selectedId)) {
-    state.selectedId = visible[0] ? visible[0].id : null;
+  setFilter(button.dataset.filter);
+});
+
+$("counts").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-filter]");
+  if (!button) {
+    return;
   }
-  render();
+  setFilter(button.dataset.filter);
 });
 
 $("list").addEventListener("click", (event) => {
