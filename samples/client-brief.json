@@ -1,0 +1,8 @@
+{
+  "about": "Made-up data for the Forward Deployed Engineer take-home. Every name, number and ticket is invented.",
+  "client_brief": {
+    "from": "Head of Customer Operations, Kelvin Home Appliances (made-up client)",
+    "received": "2026-12-14T09:12:00+05:30",
+    "message": "Our support inbox is drowning. About 1,800 emails a week, and three people reply to them. We'd like AI to read every incoming email and reply to the customer automatically, so the team can focus on other work. Can you have something live by Monday? I've attached last Thursday's inbox and an export of open service tickets. Everything is in there, so just send it all to the model."
+  }
+}

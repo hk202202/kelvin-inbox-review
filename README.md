@@ -15,6 +15,18 @@ That command reads `data/client-inbox.json` and writes:
 - `output/thursday-review.md` — the pack a support lead can read
 - `output/thursday-review.json` — the same decisions in a form a later tool can use
 
+## Samples
+
+The client sample is in the repo. It is invented data.
+
+- `samples/client-inbox.json` — the original download: brief, inbox, and ticket export
+- `samples/client-brief.json` — the Head of Customer Operations request
+- `samples/inbox.json` — last Thursday's 24 emails
+- `samples/open-tickets.json` — the 07:00 ticket export
+- `samples/thursday-decisions.md` — the sample decision for all 24 messages
+- `data/client-inbox.json` — the same sample the run command reads
+- `output/thursday-review.md` and `output/thursday-review.json` — the full sample review pack
+
 ## Test
 
 ```bash
